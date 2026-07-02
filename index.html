@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0a0612">
+<meta name="theme-color" content="#030810">
 <title>TimeChannel · A Tunnel of Memories</title>
 </head>
 <body>
@@ -12,7 +12,7 @@
 
 <div id="title">
   <h1>TIME CHANNEL</h1>
-  <p>drift through your memories · v9</p>
+  <p>temporal archive // drift through your memories · v9</p>
 </div>
 
 <div id="toolbar">
@@ -21,6 +21,7 @@
   <button class="btn" id="btnSky">◐ Sky</button>
 </div>
 <div id="skyPanel">
+  <div class="swatch" data-sky="hyperspace" title="Hyperspace" style="background: linear-gradient(135deg,#1b2a7a,#39c2e8)"></div>
   <div class="swatch" data-sky="lavender" title="Lavender" style="background: linear-gradient(135deg,#6b4a8c,#b06a78)"></div>
   <div class="swatch" data-sky="rose" title="Rose" style="background: linear-gradient(135deg,#8c3a55,#d98a78)"></div>
   <div class="swatch" data-sky="ocean" title="Ocean" style="background: linear-gradient(135deg,#1e4a7a,#3a9ab0)"></div>
@@ -29,8 +30,8 @@
   <div class="swatch" data-sky="rainbow" title="Rainbow" style="background: conic-gradient(#e66,#ec6,#6c6,#6cc,#66e,#c6c,#e66)"></div>
 </div>
 <div id="uploadPanel">
-  <button class="up-opt" id="optFiles">🖼&nbsp; Photos…</button>
-  <button class="up-opt" id="optFolder">📁&nbsp; Folder / Photos Library…</button>
+  <button class="up-opt" id="optFiles">▣&nbsp; Photos…</button>
+  <button class="up-opt" id="optFolder">▤&nbsp; Folder / Photos Library…</button>
 </div>
 <input type="file" id="fileInput" accept="image/*,.heic,.heif" multiple hidden>
 <input type="file" id="dirInput" webkitdirectory hidden>
@@ -43,7 +44,7 @@
 
 <div id="depth">
   <div class="num" id="depthNum">today</div>
-  <div class="label" id="depthLabel">into the past</div>
+  <div class="label" id="depthLabel">temporal displacement</div>
 </div>
 
 <div id="tip"></div>
@@ -58,10 +59,10 @@
 </div>
 
 <div id="storyPanel">
-  <div class="sp-head">S T O R Y</div>
+  <div class="sp-head">MEMORY LOG</div>
   <div class="sp-list" id="storyList"></div>
   <div class="sp-input">
-    <textarea id="storyText" rows="2" placeholder="write the story of this moment…"></textarea>
+    <textarea id="storyText" rows="2" placeholder="> record this moment…"></textarea>
     <button id="storyAdd" aria-label="add">＋</button>
   </div>
 </div>
@@ -71,11 +72,11 @@
   <div class="track" id="tlTrack"><div class="knob" id="tlKnob"></div></div>
 </div>
 
-<div id="dropzone">drop your photos into time</div>
+<div id="dropzone">drop photos into the timestream</div>
 
 <div id="loader">
   <div class="ring"></div>
-  <div class="text">opening the time tunnel</div>
+  <div class="text">initializing temporal corridor</div>
 </div>
 
 <script type="module" src="/src/main.js"></script>

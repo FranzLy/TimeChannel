@@ -3,6 +3,11 @@
    数据流：album（唯一真源）→ events → tunnel / timeline / focus / panels
 ============================================================ */
 import * as THREE from 'three';
+import '@fontsource/orbitron/500.css';
+import '@fontsource/orbitron/700.css';
+import '@fontsource/rajdhani/500.css';
+import '@fontsource/rajdhani/600.css';
+import '@fontsource/share-tech-mono/400.css';
 import './style.css';
 import { VERSION } from './config.js';
 import { events } from './events.js';

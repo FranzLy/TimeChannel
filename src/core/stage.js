@@ -39,6 +39,7 @@ const vignetteShader = {
   uniforms: {
     tDiffuse: { value: null },
     uTime: { value: 0 },
+    uFx: { value: isMobile ? 0.0 : 1.0 }, // 移动端关掉扫描线 / 色散
   },
   vertexShader: /* glsl */`
     varying vec2 vUv;
@@ -47,15 +48,25 @@ const vignetteShader = {
   fragmentShader: /* glsl */`
     uniform sampler2D tDiffuse;
     uniform float uTime;
+    uniform float uFx;
     varying vec2 vUv;
     float rand(vec2 co){ return fract(sin(dot(co, vec2(12.9898,78.233))) * 43758.5453); }
     void main() {
-      vec4 c = texture2D(tDiffuse, vUv);
       vec2 p = vUv - 0.5;
-      float vig = smoothstep(0.95, 0.32, length(p) * 1.18);
+      float r2 = length(p);
+      vec4 c = texture2D(tDiffuse, vUv);
+      // 边缘轻微色散（RGB 分离）
+      float ca = 0.0022 * smoothstep(0.2, 0.75, r2) * uFx;
+      vec2 dir = p / max(r2, 1e-4);
+      c.r = texture2D(tDiffuse, vUv + dir * ca).r;
+      c.b = texture2D(tDiffuse, vUv - dir * ca).b;
+      float vig = smoothstep(0.95, 0.32, r2 * 1.18);
       c.rgb *= mix(0.55, 1.0, vig);
-      // 微微暖色调
-      c.rgb = mix(c.rgb, c.rgb * vec3(1.05, 0.99, 0.94), 0.5);
+      // 微微冷色调
+      c.rgb = mix(c.rgb, c.rgb * vec3(0.96, 1.0, 1.06), 0.35);
+      // 全息扫描线：中心淡、边缘浅浅可见
+      float scan = sin(vUv.y * 720.0) * 0.5 + 0.5;
+      c.rgb *= 1.0 - scan * 0.05 * smoothstep(0.18, 0.62, r2) * uFx;
       // 胶片颗粒
       float g = (rand(vUv * (uTime + 1.0)) - 0.5) * 0.045;
       c.rgb += g * (1.0 - vig * 0.6);
